@@ -83,10 +83,11 @@ class SlackActions:
 # T3 Code: the knob switches threads (T3's thread.previous / thread.next
 # shortcuts, see ~/.t3/userdata/keybindings.json). T3 stops at either end of
 # the list, so from the first or last thread in the sidebar the knob wraps
-# around by pressing the row at the other end. Press and key 3 keep the
+# around by opening the row at the other end. Press and key 3 keep the
 # defaults (Enter sends, Escape cancels). In listening mode the knob and voice
 # key work as in the terminals (see listening/README.md).
 T3_THREAD_ROW_CLASS = "group/sidebar-row"
+T3_ACTIVE_ROW_CLASS = "bg-sidebar-row-active"  # the open thread's row
 T3_MAX_NODES = 3000
 
 t3code = Context()
@@ -107,10 +108,14 @@ def _t3_thread_rows():
                 break
             el = queue.pop(0)
             try:
-                if el.get("AXRole") == "AXButton" and T3_THREAD_ROW_CLASS in (
-                    el.get("AXDOMClassList") or []
-                ):
-                    if el.get("AXARIACurrent") == "page":
+                classes = el.get("AXDOMClassList") or []
+                if el.get("AXRole") == "AXButton" and T3_THREAD_ROW_CLASS in classes:
+                    # T3 used to mark the open thread with aria-current; it
+                    # now only styles it (seen 2026-12-02). Accept either.
+                    if (
+                        T3_ACTIVE_ROW_CLASS in classes
+                        or el.get("AXARIACurrent") == "page"
+                    ):
                         current = len(rows)
                     rows.append(el)
                     continue
@@ -132,8 +137,11 @@ def _t3_switch_thread(step: int):
         elif step > 0 and current == len(rows) - 1:
             wrap_to = rows[0]
         if wrap_to is not None:
+            # T3 ignores AXPress on the row now (seen 2026-12-02), but
+            # focusing it and pressing Enter opens the thread.
             try:
-                wrap_to.perform("AXPress")
+                wrap_to.AXFocused = True
+                actions.user.ulanzi_key("enter")
                 return
             except Exception as e:
                 print(f"ulanzi: couldn't wrap around T3's thread list: {e!r}")

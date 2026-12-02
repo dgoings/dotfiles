@@ -130,3 +130,14 @@ Setup from scratch: `brew install stow && stow */`
 
 On a machine that already has real config files in place, stow will refuse to overwrite them.
 Move the existing file aside first, then stow — see the conflict note under Architecture.
+
+<!-- workbook:begin generator=v0.6.0-rc4-5-g9d50996 sha256=40cef0a79115cf7aa9e8c6ea6f5755b51b6d40366fb3e94237da5ddb6a9768ff -->
+## Workbook
+
+This project tracks tasks with the Workbook CLI. Read
+[`.workbook/guidelines.md`](.workbook/guidelines.md) for agent workflows and the
+canonical machine values this project accepts, such as `in-progress` rather
+than the `In Progress` display label.
+
+Refresh this section with `workbook docs update`.
+<!-- workbook:end -->

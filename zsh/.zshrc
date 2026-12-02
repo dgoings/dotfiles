@@ -180,3 +180,12 @@ export PATH="$PATH:$HOME/.turso"
 # Machine-local config and secrets — not tracked in the dotfiles repo.
 # Keep API keys, credentials, and per-machine overrides here.
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+# >>> workbench app PATH >>>
+case ":${PATH}:" in
+	*":$HOME/Library/Application Support/Workbench/bin:"*) ;;
+	*) PATH="${PATH}:$HOME/Library/Application Support/Workbench/bin" ;;
+esac
+export PATH
+# <<< workbench app PATH <<<

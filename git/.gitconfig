@@ -68,3 +68,11 @@
 # when the file doesn't exist.
 [include]
 	path = ~/.gitconfig.local
+[credential "http://127.0.0.1:7393"]
+	provider = generic
+[credential "http://127.0.0.1:7493"]
+	provider = generic
+[credential "http://127.0.0.1:7494"]
+	provider = generic
+[credential "http://127.0.0.1:7593"]
+	provider = generic

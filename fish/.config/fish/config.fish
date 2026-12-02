@@ -41,5 +41,7 @@ if type -q direnv
   direnv hook fish | source
 end
 # >>> workbench app PATH >>>
-fish_add_path -g --append "$HOME/Library/Application Support/Workbench/bin"
+if not contains "$HOME/Library/Application Support/Workbench/bin" $PATH
+    set -gx PATH $PATH "$HOME/Library/Application Support/Workbench/bin"
+end
 # <<< workbench app PATH <<<
