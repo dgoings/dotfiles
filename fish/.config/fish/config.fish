@@ -45,3 +45,6 @@ if not contains "$HOME/Library/Application Support/Workbench/bin" $PATH
     set -gx PATH $PATH "$HOME/Library/Application Support/Workbench/bin"
 end
 # <<< workbench app PATH <<<
+
+# Added by Devin
+fish_add_path $HOME/.codeium/windsurf/bin

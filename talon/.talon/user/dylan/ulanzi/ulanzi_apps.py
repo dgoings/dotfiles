@@ -157,5 +157,19 @@ class T3CodeActions:
         _t3_switch_thread(1)
 
 
-# Claude Desktop uses the defaults (knob scrolls the conversation under the
-# mouse, press sends, key 3 is Escape). Add a Context here to customize it.
+# Claude Desktop + Claude Duet: the knob scrolls the conversation under the
+# mouse and key 3 is Escape (the defaults). The voice key dictates. Knob press
+# sends when there's a message to send, and otherwise starts voice mode; while
+# voice mode is on, press (or the voice key) ends it. See ulanzi.py.
+claude_apps = Context()
+claude_apps.matches = r"""
+mode: all
+app.bundle: com.anthropic.claudefordesktop
+app.bundle: com.anthropic.aibo.macOS
+"""
+
+
+@claude_apps.action_class("user")
+class ClaudeAppActions:
+    def ulanzi_knob_press():
+        actions.user.ulanzi_claude_knob_press()
